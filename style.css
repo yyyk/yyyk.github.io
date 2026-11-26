@@ -34,7 +34,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: 1.5rem;
 }
 
 body {
@@ -57,55 +57,6 @@ p {
   max-width: 1040px;
   margin: 0 auto;
   padding: 0 1.5rem;
-}
-
-/* ---------- skip link ---------- */
-.skip {
-  position: absolute;
-  left: 1rem;
-  top: -3rem;
-  padding: 0.5rem 0.75rem;
-  background: var(--fg);
-  color: var(--bg);
-  z-index: 10;
-}
-.skip:focus {
-  top: 1rem;
-}
-
-/* ---------- top bar ---------- */
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--line);
-}
-.topbar-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 3.5rem;
-}
-.wordmark {
-  font-family: var(--display);
-  font-size: 1.375rem;
-  font-weight: 400;
-  text-decoration: none;
-  letter-spacing: -0.01em;
-}
-.topbar nav {
-  display: flex;
-  gap: 1.25rem;
-  font-size: 0.875rem;
-}
-.topbar nav a {
-  color: var(--muted);
-  text-decoration: none;
-}
-.topbar nav a:hover {
-  color: var(--fg);
 }
 
 /* ---------- hero ---------- */
@@ -298,49 +249,29 @@ h2 {
   border-color: var(--fg);
 }
 
-/* ---------- experience ---------- */
-.jobs {
-  list-style: none;
-  padding: 0;
-  margin: 2rem 0 0;
-  max-width: 44rem;
-}
-.jobs li {
-  padding: 1.25rem 0;
-  border-bottom: 1px solid var(--line);
-}
-.jobs li:first-child {
-  padding-top: 0;
-}
-.job-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.job-head span,
-.job-role {
-  font-family: var(--mono);
-  font-size: 0.8125rem;
-  color: var(--muted);
-}
-.job-role {
-  margin-bottom: 0.5rem;
-}
-
 /* ---------- footer ---------- */
 .footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
   padding-top: 2rem;
   padding-bottom: 3rem;
+  border-top: 1px solid var(--line);
   font-size: 0.875rem;
   color: var(--muted);
+}
+.footer .links {
+  margin: 0;
+}
+.footer .links a {
+  color: var(--fg);
 }
 
 @media (max-width: 560px) {
   .br-wide {
     display: none;
-  }
-  .topbar nav {
-    gap: 0.875rem;
   }
   .hero {
     padding: 3rem 0 3rem;
