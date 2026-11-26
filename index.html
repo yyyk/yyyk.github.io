@@ -1,11 +1,236 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title></title>
+    <title>Yuki Kishino — Senior Software Engineer</title>
+    <meta
+      name="description"
+      content="Yuki Kishino, senior software engineer in Berlin. Open-source libraries and apps for type, vector graphics and color."
+    />
+    <meta property="og:title" content="Yuki Kishino — Senior Software Engineer" />
+    <meta
+      property="og:description"
+      content="Open-source libraries and apps for type, vector graphics and color."
+    />
+    <meta property="og:url" content="https://yyyk.github.io/" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css?v=8" />
   </head>
   <body>
-    <p>under construction</p>
+    <a class="skip" href="#apps">Skip to projects</a>
+
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="wordmark" href="#">yyyk.</a>
+        <nav>
+          <a href="#apps">Projects</a>
+          <!-- <a href="#experience">Experience</a> -->
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- ============ HERO ============ -->
+      <section class="hero">
+        <p class="eyebrow">Senior Software Engineer · Berlin</p>
+        <h1>Yuki Kishino</h1>
+        <p class="bio">
+          I work on the rendering engine at Miro.<br class="br-wide" />
+          In my spare time, I build tools for typography.
+        </p>
+        <p class="background">
+          Frontend and graphics engineer with a background in art.
+        </p>
+        <ul class="links">
+          <li><a href="https://github.com/yyyk">GitHub</a></li>
+          <li><a href="https://www.npmjs.com/~yyyk">npm</a></li>
+          <li><a href="https://www.linkedin.com/in/yuki-k-6314661b0/">LinkedIn</a></li>
+        </ul>
+      </section>
+
+      <!--
+        ============ PROJECTS ============
+        To add a project, copy one <article class="project"> block and edit it.
+        Screenshot: put a 16:10 image at assets/<project-name>.png
+        (until it exists, the card shows the project name instead).
+      -->
+      <section id="apps" class="section">
+        <p class="label">01</p>
+        <h2>Apps</h2>
+        <p class="lede">Tools that run in the browser, several built on my libraries below.</p>
+
+        <div class="grid">
+          <article class="project">
+            <a class="shot shot--art" href="https://yyyk.github.io/type-shards/" tabindex="-1" aria-hidden="true">
+              <span>type-shards</span>
+              <img src="assets/type-shards@2x.png" alt="" loading="lazy" onerror="this.remove()" />
+            </a>
+            <h3>type-shards</h3>
+            <p>
+              Type broken into shards: each letter's outline is cut into pieces that are
+              moved, turned, scaled and stroked by seeded random amounts. Exports SVG and PNG.
+            </p>
+            <p class="built">
+              Built with <a href="#text-shape">text-shape</a>,
+              <a href="#vector-path-tools">vector-path-tools</a> and
+              <a href="#stroke-outline">stroke-outline</a>.
+            </p>
+            <p class="stack">TypeScript · React · Canvas</p>
+            <ul class="buttons">
+              <li><a href="https://yyyk.github.io/type-shards/">Open app</a></li>
+              <li><a href="https://github.com/yyyk/type-shards">Source</a></li>
+            </ul>
+          </article>
+
+          <article class="project">
+            <a class="shot shot--fit" href="https://yyyk.github.io/text-bin/" tabindex="-1" aria-hidden="true">
+              <span>text-bin</span>
+              <img src="assets/text-bin.png" alt="" loading="lazy" onerror="this.remove()" />
+            </a>
+            <h3>text-bin</h3>
+            <p>
+              Text packed into a texture atlas as you zoom through it. Old copies are evicted
+              when it fills up; play it, tweak it and watch the atlas fill.
+            </p>
+            <p class="built">Built with <a href="#text-shape">text-shape</a>.</p>
+            <p class="stack">TypeScript · React · Canvas</p>
+            <ul class="buttons">
+              <li><a href="https://yyyk.github.io/text-bin/">Open app</a></li>
+              <li><a href="https://github.com/yyyk/text-bin">Source</a></li>
+            </ul>
+          </article>
+
+          <article class="project">
+            <a class="shot shot--top" href="https://yyyk.github.io/color-helper/" tabindex="-1" aria-hidden="true">
+              <span>color-helper</span>
+              <img src="assets/color-helper.png" alt="" loading="lazy" onerror="this.remove()" />
+            </a>
+            <h3>color-helper</h3>
+            <p>
+              A color picker for building palettes with the PCCS tone system, with harmonies
+              that keep the same tone across hues or the same hue across tones.
+            </p>
+            <p class="stack">TypeScript · React · SVG</p>
+            <ul class="buttons">
+              <li><a href="https://yyyk.github.io/color-helper/">Open app</a></li>
+              <li><a href="https://github.com/yyyk/color-helper">Source</a></li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- <p class="more"><a href="https://github.com/yyyk?tab=repositories">All repositories →</a></p> -->
+      </section>
+
+      <section id="libraries" class="section">
+        <p class="label">02</p>
+        <h2>Libraries</h2>
+        <p class="lede">Building blocks for text and vector paths, published on npm.</p>
+
+        <div class="grid">
+          <article class="project" id="stroke-outline">
+            <a class="shot" href="https://yyyk.github.io/stroke-outline/" tabindex="-1" aria-hidden="true">
+              <span>stroke-outline</span>
+              <!-- <img src="assets/stroke-outline.png" alt="" loading="lazy" onerror="this.remove()" /> -->
+            </a>
+            <h3>stroke-outline</h3>
+            <p>
+              Turn vector paths into the outline of their stroke: joins, caps, dashes,
+              inside and outside strokes.
+            </p>
+            <p class="stack">C++20 · WebAssembly</p>
+            <ul class="buttons">
+              <li><a href="https://yyyk.github.io/stroke-outline/">Demo</a></li>
+              <li><a href="https://github.com/yyyk/stroke-outline">Source</a></li>
+              <li><a href="https://www.npmjs.com/package/stroke-outline">npm</a></li>
+            </ul>
+          </article>
+
+          <article class="project" id="vector-path-tools">
+            <a class="shot" href="https://yyyk.github.io/vector-path-tools/" tabindex="-1" aria-hidden="true">
+              <span>vector-path-tools</span>
+              <!-- <img src="assets/vector-path-tools.png" alt="" loading="lazy" onerror="this.remove()" /> -->
+            </a>
+            <h3>vector-path-tools</h3>
+            <p>
+              A toolbox for lines and Bézier curves: bounds, hit testing, length, points
+              along paths, splitting, offsetting, flattening and curve conversion.
+            </p>
+            <p class="stack">TypeScript</p>
+            <ul class="buttons">
+              <li><a href="https://yyyk.github.io/vector-path-tools/">Demo</a></li>
+              <li><a href="https://github.com/yyyk/vector-path-tools">Source</a></li>
+              <li><a href="https://www.npmjs.com/package/vector-path-tools">npm</a></li>
+            </ul>
+          </article>
+
+          <article class="project" id="text-shape">
+            <a class="shot" href="https://yyyk.github.io/text-shape/" tabindex="-1" aria-hidden="true">
+              <span>text-shape</span>
+              <!-- <img src="assets/text-shape.png" alt="" loading="lazy" onerror="this.remove()" /> -->
+            </a>
+            <h3>text-shape</h3>
+            <p>
+              Lay out text from font files: shaping, line wrapping, mixed left-to-right and
+              right-to-left text, kerning and bounds, with glyph outlines to draw yourself.
+            </p>
+            <p class="stack">Rust · WebAssembly</p>
+            <ul class="buttons">
+              <li><a href="https://yyyk.github.io/text-shape/">Demo</a></li>
+              <li><a href="https://github.com/yyyk/text-shape">Source</a></li>
+              <li><a href="https://www.npmjs.com/package/text-shape">npm</a></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!--
+        ============ EXPERIENCE (hidden) ============
+        To show it: remove this comment's opening and closing markers,
+        un-comment the "Experience" link in the nav, fill in the entries,
+        and renumber Contact to 04.
+
+      <section id="experience" class="section">
+        <p class="label">03</p>
+        <h2>Experience</h2>
+
+        <ol class="jobs">
+          <li>
+            <div class="job-head"><strong>Company</strong><span>20XX – Present</span></div>
+            <p class="job-role">Senior Software Engineer · Berlin, Germany</p>
+            <p>One line on what you work on.</p>
+          </li>
+          <li>
+            <div class="job-head"><strong>Company</strong><span>20XX – 20XX</span></div>
+            <p class="job-role">Software Engineer · City, Country</p>
+            <p>One line on what you worked on.</p>
+          </li>
+        </ol>
+      </section>
+      -->
+
+      <!-- ============ CONTACT ============ -->
+      <section id="contact" class="section">
+        <p class="label">03</p>
+        <h2>Get in touch</h2>
+        <ul class="links">
+          <li><a href="https://github.com/yyyk">GitHub</a></li>
+          <li><a href="https://www.npmjs.com/~yyyk">npm</a></li>
+          <li><a href="https://www.linkedin.com/in/yuki-k-6314661b0/">LinkedIn</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="wrap footer">
+      <p>© yyyk</p>
+    </footer>
   </body>
 </html>
